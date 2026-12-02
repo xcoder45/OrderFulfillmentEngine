@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Warehouse__c</fullName>
+    <label>Warehouse</label>
+    <referenceTo>Warehouse__c</referenceTo>
+    <relationshipLabel>Inventory Items</relationshipLabel>
+    <relationshipName>Inventory_Items</relationshipName>
+    <type>MasterDetail</type>
+</CustomField>

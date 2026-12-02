@@ -1,0 +1,80 @@
+<template>
+    <lightning-card title="Warehouse Inventory" icon-name="standard:product_item">
+        <div class="slds-p-around_medium">
+            <template if:true={isLoading}>
+                <div class="slds-align_absolute-center slds-p-vertical_large">
+                    <lightning-spinner alternative-text="Loading inventory" size="medium"></lightning-spinner>
+                </div>
+            </template>
+
+            <template if:true={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">
+                    <span class="slds-assistive-text">Error</span>
+                    <h2>{errorMessage}</h2>
+                </div>
+                <lightning-button label="Retry" onclick={handleRefresh}></lightning-button>
+            </template>
+
+            <template if:true={showEmptyState}>
+                <p class="slds-text-color_weak slds-text-align_center slds-p-vertical_large">
+                    No active warehouses are configured yet.
+                </p>
+            </template>
+
+            <div class="warehouse-grid">
+                <template for:each={warehouses} for:item="warehouse">
+                    <article key={warehouse.id} class="warehouse-card slds-box slds-theme_default">
+                        <header class="slds-grid slds-grid_align-spread slds-m-bottom_small">
+                            <div>
+                                <h2 class="slds-text-heading_small">{warehouse.name}</h2>
+                                <p class="slds-text-body_small slds-text-color_weak">
+                                    {warehouse.code} &middot; {warehouse.region} &middot; Priority {warehouse.priority}
+                                </p>
+                            </div>
+                            <div class="slds-text-align_right">
+                                <p class="warehouse-total">{warehouse.totalAvailable}</p>
+                                <p class="slds-text-body_small slds-text-color_weak">available units</p>
+                                <template if:true={warehouse.lowStockCount}>
+                                    <span class="slds-badge slds-badge_warning slds-m-top_xx-small">
+                                        {warehouse.lowStockCount} low stock
+                                    </span>
+                                </template>
+                            </div>
+                        </header>
+
+                        <template for:each={warehouse.items} for:item="item">
+                            <div key={item.id} class="inventory-row">
+                                <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center">
+                                    <div class="inventory-meta">
+                                        <p class="slds-text-body_regular">{item.productName}</p>
+                                        <p class="slds-text-body_small slds-text-color_weak">
+                                            {item.availableQuantity} available &middot; {item.reservedQuantity} reserved
+                                            &middot; reorder at {item.reorderThreshold}
+                                        </p>
+                                    </div>
+                                    <div class="slds-grid slds-grid_vertical-align-center">
+                                        <template if:true={item.lowStock}>
+                                            <span class="slds-badge slds-badge_warning slds-m-right_x-small">Low</span>
+                                        </template>
+                                        <lightning-button
+                                            label="Restock (+50)"
+                                            variant="brand-outline"
+                                            size="small"
+                                            data-id={item.id}
+                                            onclick={handleRestock}
+                                        ></lightning-button>
+                                    </div>
+                                </div>
+                                <lightning-progress-bar
+                                    value={item.stockPercent}
+                                    variant={item.progressVariant}
+                                    size="large"
+                                ></lightning-progress-bar>
+                            </div>
+                        </template>
+                    </article>
+                </template>
+            </div>
+        </div>
+    </lightning-card>
+</template>

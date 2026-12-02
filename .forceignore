@@ -1,0 +1,16 @@
+# Salesforce CLI
+**/.sfdx/
+**/.sf/
+**/.localdevserver/
+**/.eslintrc.json
+**/.prettierrc
+**/jsconfig.json
+**/__tests__/
+**/node_modules/
+
+# OS / editor
+**/.DS_Store
+**/Thumbs.db
+**/.vscode/
+**/coverage/
+**/test-results/

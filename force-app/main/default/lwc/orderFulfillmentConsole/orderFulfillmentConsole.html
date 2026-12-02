@@ -1,0 +1,97 @@
+<template>
+    <div class="console-shell">
+        <template if:true={isLoading}>
+            <div class="slds-align_absolute-center slds-p-vertical_large">
+                <lightning-spinner alternative-text="Loading fulfillment console" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:true={errorMessage}>
+            <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">
+                <span class="slds-assistive-text">Error</span>
+                <h2>{errorMessage}</h2>
+            </div>
+            <lightning-button label="Retry" onclick={handleRefresh}></lightning-button>
+        </template>
+
+        <div class="slds-grid slds-gutters slds-m-bottom_medium">
+            <template for:each={kpiCards} for:item="kpi">
+                <div key={kpi.label} class="slds-col slds-size_1-of-3">
+                    <article class={kpi.cssClass}>
+                        <lightning-icon icon-name={kpi.iconName} size="small"></lightning-icon>
+                        <p class="slds-text-title_caps slds-text-color_weak slds-m-top_x-small">{kpi.label}</p>
+                        <p class="kpi-value">{kpi.value}</p>
+                    </article>
+                </div>
+            </template>
+        </div>
+
+        <lightning-card title="Fulfillment Queue" icon-name="standard:orders">
+            <div class="slds-p-around_medium">
+                <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-end slds-m-bottom_small">
+                    <lightning-combobox
+                        name="statusFilter"
+                        label="Filter by fulfillment status"
+                        value={statusFilter}
+                        options={filterOptions}
+                        onchange={handleFilterChange}
+                        class="filter-combobox"
+                    ></lightning-combobox>
+                    <lightning-button
+                        label="Refresh"
+                        icon-name="utility:refresh"
+                        onclick={handleRefresh}
+                    ></lightning-button>
+                </div>
+
+                <lightning-datatable
+                    key-field="id"
+                    data={orders}
+                    columns={columns}
+                    onrowaction={handleRowAction}
+                    hide-checkbox-column
+                ></lightning-datatable>
+
+                <template if:true={orders.length}>
+                    <p class="slds-text-body_small slds-text-color_weak slds-m-top_x-small">
+                        Ship and cancel actions publish Order_Fulfillment_Event__e records. The table refreshes after the subscriber commits.
+                    </p>
+                </template>
+            </div>
+        </lightning-card>
+
+        <lightning-card title="Live Fulfillment Timeline" icon-name="standard:event" class="slds-m-top_medium">
+            <div class="slds-p-around_medium">
+                <template if:true={hasAudits}>
+                    <ul class="timeline">
+                        <template for:each={auditItems} for:item="audit">
+                            <li key={audit.id} class="timeline-item">
+                                <lightning-icon
+                                    icon-name={audit.iconName}
+                                    size="x-small"
+                                    variant="circle"
+                                    alternative-text={audit.eventLabel}
+                                ></lightning-icon>
+                                <div class="timeline-content">
+                                    <div class="slds-grid slds-grid_align-spread">
+                                        <p class="slds-text-body_small">
+                                            <strong>{audit.eventLabel}</strong>
+                                            <span class="slds-text-color_weak"> &middot; {audit.orderNumber}</span>
+                                        </p>
+                                        <span class={audit.badgeClass}>{audit.formattedTime}</span>
+                                    </div>
+                                    <p class="slds-text-body_small slds-text-color_weak">{audit.details}</p>
+                                </div>
+                            </li>
+                        </template>
+                    </ul>
+                </template>
+                <template if:false={hasAudits}>
+                    <p class="slds-text-color_weak slds-text-align_center slds-p-vertical_medium">
+                        No fulfillment activity yet.
+                    </p>
+                </template>
+            </div>
+        </lightning-card>
+    </div>
+</template>

@@ -1,0 +1,35 @@
+.warehouse-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+    gap: 1rem;
+}
+
+.warehouse-card {
+    border-top: 3px solid #0176d3;
+    background: #ffffff;
+}
+
+.warehouse-total {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #0176d3;
+}
+
+.inventory-row {
+    padding: 0.5rem 0 0.75rem 0;
+    border-top: 1px solid #e5e5e5;
+}
+
+.inventory-row:first-of-type {
+    border-top: none;
+}
+
+.inventory-meta {
+    min-width: 0;
+    padding-right: 0.75rem;
+}
+
+lightning-progress-bar {
+    margin-top: 0.4rem;
+}

@@ -1,0 +1,62 @@
+.console-shell {
+    padding: 0.25rem;
+}
+
+.kpi-card {
+    border-radius: 0.25rem;
+    padding: 1rem;
+    background: #ffffff;
+    border-left: 4px solid #0176d3;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+    min-height: 6.5rem;
+}
+
+.kpi-card_reserved {
+    border-left-color: #0176d3;
+}
+
+.kpi-card_backordered {
+    border-left-color: #fe9339;
+}
+
+.kpi-card_shipped {
+    border-left-color: #2e844a;
+}
+
+.kpi-value {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #181818;
+}
+
+.filter-combobox {
+    min-width: 16rem;
+}
+
+.timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.timeline-item {
+    display: flex;
+    gap: 0.75rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.timeline-item:last-child {
+    border-bottom: none;
+}
+
+.timeline-content {
+    flex: 1;
+    min-width: 0;
+}
+
+lightning-datatable {
+    --slds-c-table-cell-spacing-block-start: 0.35rem;
+    --slds-c-table-cell-spacing-block-end: 0.35rem;
+}

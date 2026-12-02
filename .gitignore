@@ -1,0 +1,22 @@
+# Salesforce CLI artifacts
+.sf/
+.sfdx/
+.localdevserver/
+deploy-*.json
+test-*.json
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local scratch files
+coverage/
+test-results/
+tmp-*/
+probe*

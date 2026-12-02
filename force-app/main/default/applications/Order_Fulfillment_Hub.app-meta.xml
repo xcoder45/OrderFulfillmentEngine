@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#0B5FFF</headerColor>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <defaultLandingTab>Order_Fulfillment_Hub</defaultLandingTab>
+    <description>Event-driven order and inventory fulfillment command center.</description>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <label>Order Fulfillment Hub</label>
+    <navType>Standard</navType>
+    <tabs>standard-home</tabs>
+    <tabs>Order_Fulfillment_Hub</tabs>
+    <tabs>standard-Order</tabs>
+    <tabs>Warehouse__c</tabs>
+    <tabs>Inventory_Item__c</tabs>
+    <tabs>Fulfillment_Audit__c</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

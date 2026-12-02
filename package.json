@@ -1,0 +1,12 @@
+{
+  "name": "order-fulfillment-engine",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Event-driven Salesforce order and inventory fulfillment engine",
+  "scripts": {
+    "deploy": "sf project deploy start --target-org SyncDevOrg --test-level RunLocalTests --wait 60",
+    "seed": "sf apex run --file scripts/apex/seedFulfillmentData.apex --target-org SyncDevOrg",
+    "unschedule": "sf apex run --file scripts/apex/unscheduleFulfillmentJobs.apex --target-org SyncDevOrg",
+    "test": "sf apex run test --target-org SyncDevOrg --test-level RunLocalTests --code-coverage --result-format human --wait 60"
+  }
+}

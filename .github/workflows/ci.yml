@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: order-fulfillment-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  SFDX_AUTH_URL: ${{ secrets.SFDX_AUTH_URL }}
+  ORG_ALIAS: SyncDevOrg
+
+jobs:
+  validate-and-test:
+    name: Deploy and run local tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Salesforce CLI
+        run: npm install --global @salesforce/cli@latest
+
+      - name: Authenticate to the org
+        run: |
+          if [ -z "$SFDX_AUTH_URL" ]; then
+            echo "::error::SFDX_AUTH_URL secret is not configured."
+            exit 1
+          fi
+          echo "$SFDX_AUTH_URL" | sf org login sfdx-url --sfdx-url-stdin --alias "$ORG_ALIAS"
+
+      - name: Deploy source and run local tests
+        run: |
+          sf project deploy start \
+            --target-org "$ORG_ALIAS" \
+            --test-level RunLocalTests \
+            --wait 120
+
+      - name: Assign Fulfillment_Operations_Admin (idempotent)
+        run: |
+          sf org assign permset \
+            --name Fulfillment_Operations_Admin \
+            --target-org "$ORG_ALIAS" || true
+
+      - name: Verify Apex test coverage
+        run: |
+          sf apex run test \
+            --target-org "$ORG_ALIAS" \
+            --test-level RunLocalTests \
+            --code-coverage \
+            --result-format human \
+            --wait 120
