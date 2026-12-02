@@ -1,4 +1,4 @@
-name: CI
+﻿name: CI
 
 on:
   push:
@@ -12,6 +12,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
+  SF_DISABLE_TELEMETRY: true
   SFDX_AUTH_URL: ${{ secrets.SFDX_AUTH_URL }}
   ORG_ALIAS: SyncDevOrg
 
@@ -39,14 +40,20 @@ jobs:
             echo "::error::SFDX_AUTH_URL secret is not configured."
             exit 1
           fi
-          echo "$SFDX_AUTH_URL" | sf org login sfdx-url --sfdx-url-stdin --alias "$ORG_ALIAS"
+          printf '%s' "$SFDX_AUTH_URL" > ./sfdx-auth-url.txt
+          sf org login sfdx-url \
+            --sfdx-url-file ./sfdx-auth-url.txt \
+            --alias "$ORG_ALIAS" \
+            --set-default
+          rm -f ./sfdx-auth-url.txt
 
       - name: Deploy source and run local tests
         run: |
           sf project deploy start \
+            --source-dir force-app \
             --target-org "$ORG_ALIAS" \
             --test-level RunLocalTests \
-            --wait 120
+            --wait 60
 
       - name: Assign Fulfillment_Operations_Admin (idempotent)
         run: |
@@ -61,4 +68,4 @@ jobs:
             --test-level RunLocalTests \
             --code-coverage \
             --result-format human \
-            --wait 120
+            --wait 60
